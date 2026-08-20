@@ -1,0 +1,12 @@
+[Unit]
+Description=Tor (user) with snowflake bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/sbin/tor -f %h/.config/tor/torrc
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
